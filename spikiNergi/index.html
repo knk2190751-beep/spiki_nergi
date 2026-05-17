@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스핔이 네르기</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fcf8f2;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+
+            /* 🖼️ 1. 여기에 사용할 배경 이미지 파일 경로를 넣어줘! */
+            background-image: url('trickal.webp'); 
+            
+            /* 배경 이미지 스타일 설정 (화면에 꽉 차고 정중앙에 위치) */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 캐릭터 컨테이너 */
+        .character-container {
+            position: relative;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        /* 캐릭터 이미지 스타일 */
+        .character-img {
+            width: 500px;
+            height: auto;
+            display: block;
+            transform-origin: bottom center;
+            transition: transform 0.1s ease;
+        }
+
+        /* 클릭(누르고 있을 때) 효과 */
+        .character-container:active .character-img {
+            transform: scale(1.1, 0.75);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="character-container" id="character">
+        <img src="스핔이.webp" alt="테레사" class="character-img">
+    </div>
+
+    <script>
+        // 🎵 1. 사용할 소리 파일 경로들을 이 배열에 원하는 만큼 넣어줘!
+        const soundFiles = [
+            'Eheeee.mp3',
+            'heaaa.mp3',
+            'nerjimaseyo.mp3',
+            'spiki.mp3'
+        ];
+
+        // 2. 미리 오디오 객체들을 생성해서 로딩해두기 (연타 시 딜레이 방지)
+        const audioPlayers = soundFiles.map(file => {
+            const audio = new Audio(file);
+            return audio;
+        });
+
+        const character = document.getElementById('character');
+
+        // 마우스 및 터치 이벤트 바인딩
+        character.addEventListener('mousedown', playRandomSound);
+        character.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // 모바일 중복 클릭 방지
+            playRandomSound();
+        });
+
+        function playRandomSound() {
+            if (audioPlayers.length === 0) return;
+
+            // 3. 배열 안에서 랜덤으로 하나 선택
+            const randomIndex = Math.floor(Math.random() * audioPlayers.length);
+            const selectedAudio = audioPlayers[randomIndex];
+
+            // 4. 연타해도 바로바로 재생되게 초기화 후 플레이
+            selectedAudio.currentTime = 0;
+            selectedAudio.play().catch(error => {
+                console.log("오디오 재생 실패:", error);
+            });
+        }
+    </script>
+
+</body>
+</html>
